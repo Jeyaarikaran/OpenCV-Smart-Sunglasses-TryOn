@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  
+  <defs>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 162 178 L 48 188" fill="none" stroke="url(#frameGrad)" stroke-width="10" stroke-opacity="1.0"/>
+    <path d="M 838 178 L 952 188" fill="none" stroke="url(#frameGrad)" stroke-width="10" stroke-opacity="1.0"/>
+    <ellipse cx="456" cy="212" rx="8" ry="15" fill="#E2E8F0" fill-opacity="0.55" stroke="#94A3B8" stroke-width="2"/><ellipse cx="544" cy="212" rx="8" ry="15" fill="#E2E8F0" fill-opacity="0.55" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 164 176 C 194 140, 260 136, 314 138 C 384 140, 434 166, 438 220 C 440 282, 384 324, 304 324 C 222 324, 160 278, 160 220 C 160 202, 161 188, 164 176 Z" fill="url(#lensGrad)" fill-opacity="0.8"/><path d="M 836 176 C 806 140, 740 136, 686 138 C 616 140, 566 166, 562 220 C 560 282, 616 324, 696 324 C 778 324, 840 278, 840 220 C 840 202, 839 188, 836 176 Z" fill="url(#lensGrad)" fill-opacity="0.8"/>
+    <path d="M 164 176 C 194 140, 260 136, 314 138 C 384 140, 434 166, 438 220 C 440 282, 384 324, 304 324 C 222 324, 160 278, 160 220 C 160 202, 161 188, 164 176 Z" fill="none" stroke="url(#frameGrad)" stroke-width="12" stroke-linejoin="round" stroke-opacity="1.0"/><path d="M 836 176 C 806 140, 740 136, 686 138 C 616 140, 566 166, 562 220 C 560 282, 616 324, 696 324 C 778 324, 840 278, 840 220 C 840 202, 839 188, 836 176 Z" fill="none" stroke="url(#frameGrad)" stroke-width="12" stroke-linejoin="round" stroke-opacity="1.0"/>
+    <path d="M 436 196 Q 500 176 564 196" fill="none" stroke="url(#frameGrad)" stroke-width="8" stroke-opacity="1.0"/>
+    <path d="M 412 150 L 588 150" fill="none" stroke="url(#frameGrad)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

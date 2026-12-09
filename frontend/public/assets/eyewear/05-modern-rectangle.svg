@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  
+  <defs>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="35%" stop-color="#1F2430"/>
+      <stop offset="100%" stop-color="#0F131B"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 142 176 L 46 188" fill="none" stroke="url(#frameGrad)" stroke-width="14" stroke-opacity="1.0"/>
+    <path d="M 858 176 L 954 188" fill="none" stroke="url(#frameGrad)" stroke-width="14" stroke-opacity="1.0"/>
+    
+    <path d="M 152 168 C 232 158, 376 160, 442 170 C 448 192, 448 240, 440 264 C 424 278, 220 282, 166 266 C 148 250, 144 196, 152 168 Z" fill="url(#lensGrad)" fill-opacity="0.78"/><path d="M 848 168 C 768 158, 624 160, 558 170 C 552 192, 552 240, 560 264 C 576 278, 780 282, 834 266 C 852 250, 856 196, 848 168 Z" fill="url(#lensGrad)" fill-opacity="0.78"/>
+    <path d="M 152 168 C 232 158, 376 160, 442 170 C 448 192, 448 240, 440 264 C 424 278, 220 282, 166 266 C 148 250, 144 196, 152 168 Z" fill="none" stroke="url(#frameGrad)" stroke-width="16" stroke-linejoin="round" stroke-opacity="1.0"/><path d="M 848 168 C 768 158, 624 160, 558 170 C 552 192, 552 240, 560 264 C 576 278, 780 282, 834 266 C 852 250, 856 196, 848 168 Z" fill="none" stroke="url(#frameGrad)" stroke-width="16" stroke-linejoin="round" stroke-opacity="1.0"/>
+    <path d="M 440 190 Q 500 172 560 190" fill="none" stroke="url(#frameGrad)" stroke-width="12" stroke-opacity="1.0"/>
+    
+  </g>
+</svg>

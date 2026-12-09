@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  <defs><radialGradient id="cardBg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0B1120"/></radialGradient></defs><rect width="1000" height="440" rx="36" fill="url(#cardBg)"/>
+  <defs>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 154 174 L 46 184" fill="none" stroke="url(#frameGrad)" stroke-width="7" stroke-opacity="1.0"/>
+    <path d="M 846 174 L 954 184" fill="none" stroke="url(#frameGrad)" stroke-width="7" stroke-opacity="1.0"/>
+    <ellipse cx="456" cy="212" rx="8" ry="15" fill="#E2E8F0" fill-opacity="0.55" stroke="#94A3B8" stroke-width="2"/><ellipse cx="544" cy="212" rx="8" ry="15" fill="#E2E8F0" fill-opacity="0.55" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 158 164 C 236 154, 374 156, 440 168 C 446 198, 442 254, 424 278 C 384 294, 220 294, 172 276 C 154 252, 152 194, 158 164 Z" fill="url(#lensGrad)" fill-opacity="0.78"/><path d="M 842 164 C 764 154, 626 156, 560 168 C 554 198, 558 254, 576 278 C 616 294, 780 294, 828 276 C 846 252, 848 194, 842 164 Z" fill="url(#lensGrad)" fill-opacity="0.78"/>
+    <path d="M 158 164 C 236 154, 374 156, 440 168 C 446 198, 442 254, 424 278 C 384 294, 220 294, 172 276 C 154 252, 152 194, 158 164 Z" fill="none" stroke="url(#frameGrad)" stroke-width="7" stroke-linejoin="round" stroke-opacity="1.0"/><path d="M 842 164 C 764 154, 626 156, 560 168 C 554 198, 558 254, 576 278 C 616 294, 780 294, 828 276 C 846 252, 848 194, 842 164 Z" fill="none" stroke="url(#frameGrad)" stroke-width="7" stroke-linejoin="round" stroke-opacity="1.0"/>
+    <path d="M 438 190 Q 500 174 562 190" fill="none" stroke="url(#frameGrad)" stroke-width="6" stroke-opacity="1.0"/>
+    
+  </g>
+</svg>

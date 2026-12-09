@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  
+  <defs>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 120 162 L 38 178" fill="none" stroke="url(#frameGrad)" stroke-width="16" stroke-opacity="1.0"/>
+    <path d="M 880 162 L 962 178" fill="none" stroke="url(#frameGrad)" stroke-width="16" stroke-opacity="1.0"/>
+    
+    <path d="M 122 156 L 288 140 L 452 178 L 424 286 L 230 282 L 136 220 Z" fill="url(#lensGrad)" fill-opacity="0.88"/><path d="M 878 156 L 712 140 L 548 178 L 576 286 L 770 282 L 864 220 Z" fill="url(#lensGrad)" fill-opacity="0.88"/>
+    <path d="M 122 156 L 288 140 L 452 178 L 424 286 L 230 282 L 136 220 Z" fill="none" stroke="url(#frameGrad)" stroke-width="18" stroke-linejoin="round" stroke-opacity="1.0"/><path d="M 878 156 L 712 140 L 548 178 L 576 286 L 770 282 L 864 220 Z" fill="none" stroke="url(#frameGrad)" stroke-width="18" stroke-linejoin="round" stroke-opacity="1.0"/>
+    <path d="M 450 182 Q 500 160 550 182" fill="none" stroke="url(#frameGrad)" stroke-width="14" stroke-opacity="1.0"/>
+    
+  </g>
+</svg>

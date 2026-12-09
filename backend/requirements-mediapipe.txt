@@ -1,0 +1,2 @@
+# Optional server-side MediaPipe FaceMesh fallback (stop running Python/Streamlit processes before installing, as MediaPipe pulls opencv-contrib-python)
+mediapipe>=0.10.14

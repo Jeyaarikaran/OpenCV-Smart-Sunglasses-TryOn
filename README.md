@@ -1,101 +1,404 @@
-# OCTO VISION V3.0 — Intelligent AR Eyewear Studio
+<div align="center">
 
+# OCTO VISION V3.0
+
+### Intelligent AR Eyewear Studio
+
+**Real-Time Computer Vision | Virtual Eyewear Try-On | Augmented Reality**
+
+![Version](https://img.shields.io/badge/Version-3.0-blueviolet?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-27338e?style=for-the-badge&logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge)
+![Three.js](https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=threedotjs)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+An intelligent, browser-first augmented reality application that transforms
+live webcam feeds and portrait photographs into interactive virtual eyewear
+experiences using advanced facial landmark tracking, computer vision,
+and real-time 2D and 3D rendering.
+
+[Overview](#overview) •
+[Features](#key-features) •
+[Architecture](#system-architecture) •
+[Installation](#installation-and-setup) •
+[Documentation](#documentation)
 
 ---
 
-## Table of Contents
+| Facial Landmarks | Eyewear Designs | Studio Screens | Rendering Modes |
+| :---: | :---: | :---: | :---: |
+| **478** | **20** | **10** | **2D + 3D** |
 
-1. [Overview](#overview)
-2. [Visual Showcase (Before & After)](#visual-showcase-before--after)
-3. [V2.0 vs V3.0 Comparison](#v20-vs-v30-comparison)
-4. [System Architecture & Pipeline](#system-architecture--pipeline)
-5. [Technology Stack](#technology-stack)
-6. [Repository Structure](#repository-structure)
-7. [Application Screens (10 Studios)](#application-screens-10-studios)
-8. [Eyewear Catalog (20 Distinct Designs) & Customization](#eyewear-catalog-20-distinct-designs--customization)
-9. [Computer Vision & AR Rendering Engine](#computer-vision--ar-rendering-engine)
-10. [Windows Setup & Startup Guide](#windows-setup--startup-guide)
-11. [FastAPI Backend API Reference](#fastapi-backend-api-reference)
-12. [Testing & Automated Validation](#testing--automated-validation)
-13. [Privacy, Security & Known Limitations](#privacy-security--known-limitations)
-14. [Running the Preserved V2.0 Legacy Baseline](#running-the-preserved-v20-legacy-baseline)
-15. [Troubleshooting (Windows)](#troubleshooting-windows)
-16. [Documentation Index](#documentation-index)
+</div>
 
 ---
 
 ## Overview
 
-**OCTO VISION V3.0** transforms portrait photography and live webcam video into an interactive Augmented Reality eyewear studio. Instead of running coarse server-side Haar cascades on single snapshots or flat 2D stickers, V3.0 runs **Google MediaPipe Face Landmarker** (`478` landmarks + `4×4` facial transformation matrices) directly inside the browser alongside **One Euro Filter** motion stabilization, **6-DoF head pose estimation**, and dual **2D Perspective Canvas** and **3D Three.js WebGL** rendering modes.
+OCTO VISION V3.0 is an advanced Digital Image Processing and
+Computer Vision project designed to provide an interactive virtual
+eyewear try-on experience.
 
-An optional **FastAPI** backend exposes catalog queries, explainable facial-geometry recommendations, system diagnostics, and safe OpenCV/Pillow image processing fallbacks.
+The application integrates MediaPipe facial landmark detection,
+OpenCV image processing, adaptive motion stabilization, facial
+geometry analysis, and augmented reality rendering to accurately
+position virtual eyewear on a user's face.
+
+Unlike conventional applications that rely on basic face detection
+and static image overlays, OCTO VISION incorporates dense facial
+landmarks, head pose estimation, perspective-aware alignment,
+customizable eyewear materials, and real-time performance monitoring.
+
+The primary image processing pipeline operates locally within
+the browser, with an optional FastAPI backend for additional
+processing and recommendation services.
 
 ---
 
-## Visual Showcase (Before & After)
+## Project Objectives
 
-| Before (Original Portrait) | After (Sunglasses Applied — Classic Wayfarer) |
+- Implement real-time webcam image acquisition.
+- Detect and analyze 478 facial landmarks.
+- Estimate facial geometry and six degrees of freedom head pose.
+- Achieve responsive virtual eyewear alignment.
+- Reduce tracking jitter using adaptive temporal filtering.
+- Support multiple eyewear shapes, materials, and lens styles.
+- Implement both 2D and 3D augmented reality rendering.
+- Provide explainable facial geometry-based recommendations.
+- Monitor computational performance and processing latency.
+- Maintain a privacy-conscious, local-first architecture.
+
+---
+
+## Visual Showcase
+
+### Before and After Image Processing
+
+| Original Image | Virtual Eyewear Applied |
 | :---: | :---: |
-| ![Original Portrait Before Sunglasses](docs/showcase/demo-before.jpg) | ![Processed Portrait After Sunglasses](docs/showcase/demo-after.png) |
+| ![Original Portrait](docs/showcase/demo-before.jpg) | ![AR Eyewear Result](docs/showcase/demo-after.png) |
 
-> **Regenerate showcase images locally:** Run `.\.venv\Scripts\python.exe scripts\generate_readme_showcase.py --style 01` (supports `--style 01` through `20`, or pass a custom `--image path\to\portrait.jpg`).
+Generate showcase images using:
 
----
-
-## V2.0 vs V3.0 Comparison
-
-| Capability | Sturdy Octo Disco (V2.0 Legacy) | OCTO VISION (V3.0) |
-|---|---|---|
-| **Face & Eye Detection** | OpenCV Haar Cascades (bounding boxes) | MediaPipe Face Landmarker (478 landmarks + iris centers `468`/`473`) |
-| **Head Pose Awareness** | 2D in-plane roll & scale only | 6-DoF Pitch, Yaw, Roll, Translation & Distance (4×4 Matrix + `solvePnP`) |
-| **Motion Stabilization** | Basic EMA tracker (`SunglassesTracker`) | Adaptive **One Euro Filter** + 7-state tracking lifecycle |
-| **Eyewear Catalog** | 4 styles (`Classic`, `Aviator`, `Round`, `Neon`) | **20 distinct designs** with asset-specific calibration anchors |
-| **Material & Lens Control** | Coupled single `opacity` scalar | **Isolated frame & lens layers** (8 materials, 10 colors, 11 lens styles) |
-| **Rendering Modes** | 2D `cv2.warpAffine` overlay | **Mode A (2D Perspective Canvas)** + **Mode B (3D Three.js PBR + Face Occluder)** |
-| **Live Webcam Transport** | Server `cv2.VideoCapture` → Streamlit JPEG | Local browser `getUserMedia` + `requestAnimationFrame` (`480p`/`720p`/`1080p`) |
-| **Application UI** | Single-page Streamlit studio | 10-screen React + Tailwind v4 studio with Dark & Light themes |
-| **Persistence** | In-memory session state | Local browser **IndexedDB** capture gallery + **LocalStorage** preferences |
-
----
-
-## System Architecture & Pipeline
-
-```mermaid
-flowchart LR
-    Cam["Browser getUserMedia / Photo Upload"] --> Norm["Aspect, Resolution & Mirror Normalization"]
-    Norm --> MP["MediaPipe Face Landmarker (478 pts + 4x4 Matrix)"]
-    MP --> Geo["Facial Geometry Engine (IO, Width/Height, Ratios)"]
-    MP --> Pose["6-DoF Head Pose (Pitch / Yaw / Roll / Distance)"]
-    Geo --> Stab["One Euro Filter + 7-State Lifecycle"]
-    Pose --> Stab
-    Stab --> Fit["Asset-Calibrated Alignment + Manual Offsets"]
-    Fit --> Mode{Render Mode}
-    Mode -->|Mode A| R2D["2D AR Canvas: Shadow + Lens Mask + Frame Mask + Lighting"]
-    Mode -->|Mode B| R3D["3D WebGL Three.js: Extruded PBR Mesh + Face Occluder"]
-    R2D --> View["Live Viewport / PNG & JPEG Export -> IndexedDB"]
-    R3D --> View
-    Geo -.->|Optional JSON ratios only| API["FastAPI Backend (:8000)"]
+```powershell
+.\.venv\Scripts\python.exe scripts\generate_readme_showcase.py --style 01
 ```
 
-### Core Processing Pipeline
-1. **Frame Acquisition & Normalization**: Captures live video locally via `navigator.mediaDevices.getUserMedia` (`480p`, `720p`, `1080p`) or decodes uploaded portraits (`JPG`, `PNG`, `WEBP` up to 12 MB).
-2. **478-Point Facial Landmark Inference**: `@mediapipe/tasks-vision` runs locally using copied WASM binaries (`/wasm`) and `face_landmarker.task` (`/models/face_landmarker.task`), with GPU-to-CPU delegate fallback.
-3. **Geometry & Head Pose Estimation**: Computes iris centers, inner/outer eye corners, nose bridge, temples, cheekbones, jaw width, facial symmetry, and decomposes the 4×4 transformation matrix into Euler angles (`pitch`, `yaw`, `roll`).
-4. **Temporal Stabilization & Lifecycle**: Independent `OneEuroFilter` instances remove micro-jitter during stillness while minimizing lag during quick turns; `TrackingLifecycleController` transitions cleanly (`INITIALIZING` → `SEARCHING` → `DETECTED` → `ACTIVE` ↔ `TEMPORARILY_LOST` → `REACQUIRING` / `DISCONNECTED`) and fades overlays smoothly when tracking drops.
-5. **Dual AR Compositing**: Renders either perspective-scaled 2D Canvas layers with contact shadows and lighting adaptation, or 3D Three.js PBR meshes with a depth-only head occluder.
+Supported eyewear style IDs: `01` to `20`.
+
+---
+
+## Key Features
+
+### 1. Real-Time Augmented Reality
+
+- Live webcam image acquisition.
+- Continuous facial landmark tracking.
+- Automatic eyewear positioning.
+- Real-time head movement adaptation.
+- Camera switching and mirror mode.
+- Pause, resume, and fullscreen support.
+- 480p, 720p, and 1080p camera options.
+
+### 2. Intelligent Facial Tracking
+
+- MediaPipe Face Landmarker.
+- 478-point facial landmark detection.
+- Iris center identification.
+- Facial transformation matrices.
+- Facial geometry analysis.
+- Six degrees of freedom head pose estimation.
+- GPU-to-CPU inference fallback.
+
+### 3. Dual Rendering Engine
+
+**Mode A — 2D Perspective Rendering**
+
+- HTML5 Canvas rendering.
+- Perspective-aware alignment.
+- Independent frame and lens layers.
+- Alpha blending.
+- Contact shadows.
+- Lighting adaptation.
+
+**Mode B — 3D WebGL Rendering**
+
+- Three.js rendering engine.
+- Procedural 3D eyewear geometry.
+- Physically based rendering materials.
+- Three-dimensional frames and temple arms.
+- Depth-based facial occlusion approximation.
+- Head orientation adaptation.
+
+### 4. Advanced Motion Stabilization
+
+The One Euro Filter adaptively smooths facial landmark movements
+to reduce visual jitter while maintaining responsiveness during
+rapid head movements.
+
+The tracking lifecycle manages detection, temporary tracking loss,
+reacquisition, and camera disconnection.
+
+### 5. Eyewear Customization
+
+- 20 distinct eyewear designs.
+- 8 frame materials.
+- 10 frame colors.
+- 11 lens styles.
+- Adjustable lens opacity.
+- Tint intensity control.
+- Reflection intensity.
+- Eyewear scaling.
+- Horizontal and vertical positioning.
+
+### 6. Smart Fit Recommendations
+
+- Facial proportion analysis.
+- Interocular distance estimation.
+- Jaw-to-forehead ratio analysis.
+- Approximate face shape classification.
+- Geometry-based eyewear recommendations.
+- Top four recommendations and four alternatives.
+- Explainable recommendation reasoning.
+
+### 7. Image Export and Capture Gallery
+
+- Real-time snapshot capture.
+- PNG and JPEG image export.
+- Before-and-after comparison.
+- Side-by-side eyewear comparison.
+- Persistent browser-based capture gallery.
+- Favorite eyewear and image management.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Webcam / Image Upload] --> B[Image Acquisition]
+    B --> C[Image Normalization]
+    C --> D[MediaPipe Face Landmarker]
+    D --> E[478 Facial Landmarks]
+    E --> F[Facial Geometry Analysis]
+    E --> G[6-DoF Head Pose Estimation]
+    F --> H[One Euro Filter]
+    G --> H
+    H --> I[Eyewear Alignment Engine]
+    I --> J{Rendering Mode}
+    J --> K[2D Canvas Rendering]
+    J --> L[3D Three.js Rendering]
+    K --> M[AR Visualization]
+    L --> M
+    M --> N[Image Capture and Export]
+    N --> O[IndexedDB Gallery]
+    F -.-> P[Optional FastAPI Backend]
+    P -.-> Q[Smart Fit Recommendations]
+```
+
+---
+
+## Digital Image Processing Techniques
+
+| Technique | Application |
+|---|---|
+| Image Acquisition | Capturing webcam frames and uploaded images |
+| Image Resizing | Normalizing frame resolution |
+| Image Transformation | Aligning eyewear to facial geometry |
+| Facial Landmark Detection | Identifying facial reference points |
+| Geometric Analysis | Estimating facial proportions |
+| Perspective Transformation | Adapting eyewear to head orientation |
+| Alpha Blending | Combining eyewear with facial images |
+| Temporal Filtering | Reducing tracking noise and jitter |
+| Image Compositing | Combining frame, lens, and facial layers |
+| Color Manipulation | Applying eyewear color and lens tint |
+| Lighting Adaptation | Improving visual integration |
+| Image Export | Generating processed PNG and JPEG images |
+
+---
+
+## Computer Vision Pipeline
+
+### Stage 1 — Image Acquisition
+
+Live video is captured using the browser MediaDevices API.
+
+The system also accepts uploaded JPG, PNG, and WEBP images
+with a maximum file size of 12 MB.
+
+### Stage 2 — Facial Landmark Detection
+
+MediaPipe Face Landmarker identifies 478 facial landmarks,
+including iris centers, eye corners, nose bridge, forehead,
+chin, cheekbones, temples, and jawline.
+
+### Stage 3 — Head Pose Estimation
+
+Facial transformation matrices and geometric estimation
+are used to determine:
+
+- Pitch
+- Yaw
+- Roll
+- Translation
+- Relative distance
+
+The Python engine also supports OpenCV solvePnP-based
+pose estimation.
+
+### Stage 4 — Motion Stabilization
+
+The One Euro Filter reduces temporal noise and improves
+eyewear stability across consecutive frames.
+
+### Stage 5 — Eyewear Alignment
+
+Asset-specific calibration anchors and facial geometry
+measurements are used to determine eyewear scale,
+position, and orientation.
+
+### Stage 6 — AR Rendering
+
+The application renders virtual eyewear using either
+2D Canvas or 3D Three.js WebGL rendering.
+
+### Stage 7 — Output Generation
+
+The processed image is displayed in the studio and can
+be captured, exported, or stored locally in the gallery.
+
+---
+
+## Application Screens
+
+| No. | Studio | Description |
+| :---: |---|---|
+| 01 | Home Dashboard | Central navigation and featured eyewear |
+| 02 | Live AR Studio | Real-time webcam-based virtual try-on |
+| 03 | Photo Try-On Studio | Uploaded portrait processing |
+| 04 | Eyewear Collection | Browse and filter all eyewear designs |
+| 05 | Customization Studio | Customize frames, lenses, and fitting |
+| 06 | Smart Fit Recommendations | Facial geometry-based suggestions |
+| 07 | Comparison Studio | Compare two eyewear styles |
+| 08 | Capture Gallery | Manage locally stored images |
+| 09 | Performance Monitor | Analyze FPS, latency, and tracking |
+| 10 | Settings | Manage themes, camera, quality, and privacy |
+
+The application supports dark and light themes,
+persistent preferences, and interactive studio controls.
+
+---
+
+## Eyewear Catalog
+
+| ID | Eyewear Design | Category |
+| :---: |---|---|
+| 01 | Classic Wayfarer | Wayfarer |
+| 02 | Premium Aviator | Aviator |
+| 03 | Vintage Round | Round |
+| 04 | Cat Eye | Fashion |
+| 05 | Modern Rectangle | Rectangle |
+| 06 | Oversized Square | Square |
+| 07 | Clubmaster Browline | Browline |
+| 08 | Sports Wraparound | Sports |
+| 09 | Retro Oval | Oval |
+| 10 | Rimless | Minimalist |
+| 11 | Futuristic Shield | Futuristic |
+| 12 | Hexagonal | Geometric |
+| 13 | Double Bridge | Aviator |
+| 14 | Butterfly | Fashion |
+| 15 | Geometric Octagonal | Geometric |
+| 16 | Transparent Acetate | Wayfarer |
+| 17 | Polarized Sports | Sports |
+| 18 | Luxury Metal Frame | Luxury |
+| 19 | Gradient Fashion | Fashion |
+| 20 | Minimalist Titanium | Minimalist |
+
+### Frame Materials
+
+- Matte Plastic
+- Glossy Acetate
+- Gold Metal
+- Silver Metal
+- Brushed Titanium
+- Transparent Acetate
+- Tortoiseshell
+- Carbon Fiber
+
+### Frame Colors
+
+- Obsidian Black
+- Champagne Gold
+- Brushed Silver
+- Havana Brown
+- Ivory White
+- Cobalt Blue
+- Forest Green
+- Deep Burgundy
+- Rose Gold
+- Crystal Clear
+
+### Lens Styles
+
+- Classic Black
+- Smoke Gray
+- Warm Brown
+- G-15 Green
+- Ocean Blue
+- Night Yellow
+- Sunset Amber
+- Violet Dusk
+- Runway Gradient
+- Iridium Mirror
+- Clear Blue-Filter
+
+Lens effects are visual simulations rather than
+certified optical or polarization properties.
 
 ---
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Component | Technologies |
 |---|---|
-| **Frontend UI** | React 19, TypeScript 5.9, Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), Framer Motion, Lucide React, Zustand 5 |
-| **Browser CV & Tracking** | `@mediapipe/tasks-vision` (Face Landmarker 478 pts + transformation matrices), custom One Euro Filter |
-| **2D / 3D Rendering** | HTML5 2D Canvas (`Path2D`, procedural patterns), Three.js, `@react-three/fiber` v9 |
-| **Backend API (Optional)** | Python 3.14, FastAPI, Pydantic v2, Uvicorn, Pillow, OpenCV (`4.14`), NumPy (`2.5`) |
-| **Local Persistence** | IndexedDB (`octo-vision-db` for captures), LocalStorage (`octo-vision-prefs-v3` for preferences) |
-| **Testing & Quality** | Pytest, FastAPI `TestClient` (`httpx`), Vitest + jsdom, ESLint 10 (`typescript-eslint`), Playwright |
+| Frontend | React, TypeScript, Vite |
+| UI Framework | Tailwind CSS, Framer Motion |
+| State Management | Zustand |
+| Computer Vision | MediaPipe, OpenCV |
+| Image Processing | NumPy, Pillow, OpenCV |
+| 2D Rendering | HTML5 Canvas |
+| 3D Rendering | Three.js, React Three Fiber |
+| Backend | Python, FastAPI |
+| API Validation | Pydantic |
+| Server | Uvicorn |
+| Local Storage | IndexedDB, LocalStorage |
+| Unit Testing | Pytest, Vitest |
+| End-to-End Testing | Playwright |
+| Code Quality | ESLint, TypeScript |
+
+---
+
+## Version Comparison
+
+| Feature | V2.0 | V3.0 |
+|---|---|---|
+| Face Detection | Haar Cascades | MediaPipe Face Landmarker |
+| Facial Tracking | Bounding Boxes | 478 Landmarks |
+| Eyewear Designs | 4 | 20 |
+| Rendering | Basic 2D | Advanced 2D and 3D |
+| Head Pose | Basic Roll and Scale | 6-DoF |
+| Motion Smoothing | EMA | One Euro Filter |
+| Frontend | Streamlit | React and TypeScript |
+| Application Screens | 1 | 10 |
+| Eyewear Customization | Limited | Advanced |
+| Smart Recommendations | Not Available | Geometry-Based |
+| Capture Persistence | Session-Based | IndexedDB |
+| Webcam Processing | Server-Side | Browser-Side |
+| Performance Monitoring | Limited | Dedicated Dashboard |
 
 ---
 
@@ -103,66 +406,60 @@ flowchart LR
 
 ```text
 Workshop DIP/
+│
 ├── frontend/
 │   ├── public/
 │   │   ├── assets/
-│   │   │   ├── eyewear/              # 20 SVG front-view eyewear assets
-│   │   │   └── thumbnails/           # 20 SVG collection thumbnails
-│   │   ├── models/                   # Downloaded MediaPipe face_landmarker.task
-│   │   └── wasm/                     # Copied MediaPipe WASM runtime files
+│   │   │   ├── eyewear/
+│   │   │   └── thumbnails/
+│   │   ├── models/
+│   │   └── wasm/
 │   ├── src/
-│   │   ├── components/               # EyewearArtwork, NavigationChrome, CustomizerControls
-│   │   ├── data/                     # eyewear_catalog.json, eyewearCatalog.ts, materials.ts
-│   │   ├── geometry/                 # facialGeometry.ts, eyewearAlignment.ts
-│   │   ├── rendering/                # render2DEyewear.ts, ThreeEyewearScene.tsx
-│   │   ├── screens/                  # All 10 Studio Screens
-│   │   ├── services/                 # storageService.ts (IndexedDB), apiClient.ts
-│   │   ├── stores/                   # studioStore.ts (Zustand state + LocalStorage)
-│   │   ├── styles/                   # index.css (Dark & Light CSS variables + Tailwind v4)
-│   │   ├── tracking/                 # faceLandmarkerService.ts, headPose.ts, oneEuroFilter.ts
-│   │   ├── types/                    # eyewear.ts TypeScript definitions
+│   │   ├── components/
+│   │   ├── data/
+│   │   ├── geometry/
+│   │   ├── rendering/
+│   │   ├── screens/
+│   │   ├── services/
+│   │   ├── stores/
+│   │   ├── styles/
+│   │   ├── tracking/
+│   │   ├── types/
 │   │   ├── App.tsx
 │   │   └── main.tsx
 │   ├── tests/
-│   │   ├── catalog.test.ts           # Vitest catalog integrity suite
-│   │   ├── geometry.test.ts          # Vitest landmarks, pose, One Euro & recommendation tests
-│   │   └── e2e/studio.spec.ts        # Playwright E2E navigation, theme & denied camera test
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── vite.config.ts
-│   ├── vitest.config.ts
-│   ├── eslint.config.js
-│   └── playwright.config.ts
+│   └── package.json
 │
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes.py             # /api/health & /api/v1/* endpoints
-│   │   ├── core/config.py            # CORS, upload bounds & path resolution
-│   │   ├── data/eyewear_catalog.json # Canonical 20-design eyewear manifest
-│   │   ├── schemas/eyewear.py        # Pydantic v2 request/response schemas
-│   │   ├── services/                 # catalog_service.py, recommendation_service.py, image_service.py
-│   │   └── main.py                   # FastAPI application entrypoint
-│   ├── tests/test_api.py             # FastAPI endpoint integration tests
-│   ├── requirements.txt              # Core backend dependencies
-│   └── requirements-mediapipe.txt    # Optional server-side MediaPipe package
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── data/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── requirements-mediapipe.txt
 │
 ├── engine/
-│   ├── face_geometry.py              # Python 478-landmark geometry & shape classifier
-│   ├── head_pose.py                  # 4x4 matrix decomposition & OpenCV solvePnP
-│   ├── eyewear_alignment.py          # Asset-calibrated perspective quad alignment
-│   ├── motion_smoothing.py           # OneEuroFilter, PoseAndFitStabilizer & TrackingStateMachine
-│   ├── alpha_blending.py             # Premultiplied perspective & separated frame/lens blending
-│   └── image_processing.py           # Safe Pillow/OpenCV decode, validation & EXIF orientation
+│   ├── face_geometry.py
+│   ├── head_pose.py
+│   ├── eyewear_alignment.py
+│   ├── motion_smoothing.py
+│   ├── alpha_blending.py
+│   └── image_processing.py
 │
 ├── scripts/
-│   ├── setup.ps1                     # Windows automated setup (venv, pip, npm, assets, models)
-│   ├── start.ps1                     # Launches FastAPI (:8000) + Vite (:5173)
-│   ├── validate.ps1                  # Runs asset validation, pytest, ESLint, Vitest, build (+ optional E2E)
-│   ├── generate_assets.py            # Generates 20 SVG front assets & 20 thumbnails
-│   ├── download_models.py            # Downloads face_landmarker.task & copies local WASM
-│   └── validate_assets.py            # Validates JSON manifests, anchors & asset files
+│   ├── setup.ps1
+│   ├── start.ps1
+│   ├── validate.ps1
+│   ├── generate_assets.py
+│   ├── download_models.py
+│   └── validate_assets.py
 │
 ├── docs/
+│   ├── showcase/
 │   ├── CURRENT_PROJECT_AUDIT.md
 │   ├── V3_IMPLEMENTATION_PLAN.md
 │   ├── TECHNICAL_ARCHITECTURE.md
@@ -171,10 +468,13 @@ Workshop DIP/
 │   └── VALIDATION_REPORT.md
 │
 ├── tests/
-│   └── test_engine.py                # Python CV engine unit tests
-│
-├── legacy/v2/                        # Preserved V2.0 Streamlit + OpenCV baseline
-├── sunglasses.py, app.py, main.py, test_sunglasses.py
+│   └── test_engine.py
+├── legacy/
+│   └── v2/
+├── sunglasses.py
+├── app.py
+├── main.py
+├── test_sunglasses.py
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -182,206 +482,361 @@ Workshop DIP/
 
 ---
 
-## Application Screens (10 Studios)
-
-1. **Home Dashboard** ([HomeScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/HomeScreen.tsx)): Hero launcher, quick-access studio cards, featured frames, recently tried list, favorites, and privacy overview.
-2. **Live AR Studio** ([LiveStudioScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/LiveStudioScreen.tsx)): Continuous webcam preview, instant 20-style rail (no camera restart), camera device switch, `480p`/`720p`/`1080p` resolution selector, mirror toggle, pause/resume, fullscreen, **2D AR / 3D WebGL** toggle, **478 Mesh** visualization, Before/After toggle, inline customizer, and snapshot capture.
-3. **Photo Try-On Studio** ([PhotoStudioScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/PhotoStudioScreen.tsx)): Drag-and-drop JPG/PNG/WEBP uploader (12 MB limit), automatic landmark fitting, interactive Before/After reveal slider, manual fit overrides, and PNG/JPEG export.
-4. **Eyewear Collection** ([CollectionScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/CollectionScreen.tsx)): Browse all 20 designs with search, category/material/color filters, favorite toggles, specification modal, and one-click *Try Now*.
-5. **Customization Studio** ([CustomizationScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/CustomizationScreen.tsx)): Live isolated frame & lens preview with 8 materials, 10 frame colors, 11 lens styles, opacity, tint intensity, reflection sheen, scale, X/Y offset, and reset controls.
-6. **Smart Fit Recommendations** ([RecommendationScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/RecommendationScreen.tsx)): Measures landmark proportions (`Width/Height`, `Jaw/Forehead`, `Cheek/Jaw`, `Interocular`), classifies approximate proportions (`Round`, `Oval`, `Square`, `Heart`, `Diamond`, `Oblong`), and displays top 4 recommendations, 4 alternatives, geometric reasoning, and limitations.
-7. **Comparison Studio** ([ComparisonScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/ComparisonScreen.tsx)): Side-by-side Option A vs Option B comparison on a shared snapshot or uploaded portrait, independent color/lens selectors, preferred pick marking, and merged comparison PNG export.
-8. **Capture Gallery** ([GalleryScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/GalleryScreen.tsx)): Persistent browser **IndexedDB** photo vault with favorite filtering, lightbox preview, PNG download, delete, and clear gallery.
-9. **Performance & Tracking Monitor** ([MonitorScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/MonitorScreen.tsx)): Real measured Display FPS, Tracking FPS, Inference Latency (ms), Render Latency (ms), Total Frame Time, Camera Resolution, Lifecycle State, Yaw/Pitch/Roll pose, Landmark Stability, and live FastAPI `/api/health` + `/api/v1/system/info` status.
-10. **Settings** ([SettingsScreen.tsx](file:///c:/Users/admin/Downloads/Workshop%20DIP/frontend/src/screens/SettingsScreen.tsx)): Dark (`#080B12`) / Light theme toggle, rendering quality (`standard`/`high`/`ultra`), default eyewear, preferred camera resolution, mirror preference, One Euro responsiveness slider, optional backend fallback toggle, reset defaults, and full local data wipe.
-
----
-
-## Eyewear Catalog (20 Distinct Designs) & Customization
-
-| ID | Design | Category | Rim Style | Default Material |
-|---|---|---|---|---|
-| `01` | Classic Wayfarer | Wayfarer | `full` | Glossy Acetate |
-| `02` | Premium Aviator | Aviator | `wire` | Gold Metal |
-| `03` | Vintage Round | Round | `full` | Tortoiseshell |
-| `04` | Cat Eye | Fashion | `full` | Glossy Acetate |
-| `05` | Modern Rectangle | Rectangle | `full` | Matte Plastic |
-| `06` | Oversized Square | Square | `full` | Glossy Acetate |
-| `07` | Clubmaster Browline | Browline | `browline` | Tortoiseshell |
-| `08` | Sports Wraparound | Sports | `full` | Carbon Fiber |
-| `09` | Retro Oval | Oval | `full` | Glossy Acetate |
-| `10` | Rimless | Minimalist | `rimless` | Silver Metal |
-| `11` | Futuristic Shield | Futuristic | `shield` | Brushed Titanium |
-| `12` | Hexagonal | Geometric | `wire` | Gold Metal |
-| `13` | Double Bridge | Aviator | `wire` | Silver Metal |
-| `14` | Butterfly | Fashion | `full` | Glossy Acetate |
-| `15` | Geometric Octagonal | Geometric | `wire` | Brushed Titanium |
-| `16` | Transparent Acetate | Wayfarer | `full` | Transparent Acetate |
-| `17` | Polarized Sports | Sports | `full` | Matte Plastic |
-| `18` | Luxury Metal Frame | Luxury | `wire` | Gold Metal |
-| `19` | Gradient Fashion | Fashion | `full` | Glossy Acetate |
-| `20` | Minimalist Titanium | Minimalist | `wire` | Brushed Titanium |
-
-### Customization Options
-- **8 Frame Materials**: Matte Plastic, Glossy Acetate, Gold Metal, Silver Metal, Brushed Titanium, Transparent Acetate, Tortoiseshell (procedural pattern), Carbon Fiber (procedural weave).
-- **10 Frame Colors**: Obsidian Black, Champagne Gold, Brushed Silver, Havana Brown, Ivory White, Cobalt Blue, Forest Green, Deep Burgundy, Rose Gold, Crystal Clear.
-- **11 Lens Styles**: Classic Black, Smoke Gray, Warm Brown, G-15 Green, Ocean Blue, Night Yellow, Sunset Amber, Violet Dusk, Runway Gradient, Iridium Mirror (visual simulation), Clear Blue-Filter.
-
----
-
-## Computer Vision & AR Rendering Engine
-
-- **478-Point Landmark Geometry**: Uses MediaPipe's iris centers (`468`, `473`) with outer/inner eye corners (`33`, `133`, `362`, `263`), nose bridge (`168`), nose tip (`1`), forehead (`10`), chin (`152`), temples (`127`, `356`), cheekbones (`234`, `454`), and jaw (`172`, `397`).
-- **Head Pose Estimation**: Decomposes MediaPipe's column-major 4×4 `facialTransformationMatrixes` into `(pitch, yaw, roll)` and translation; falls back cleanly to geometric landmark estimation or OpenCV `cv2.solvePnP()` (`engine/head_pose.py`).
-- **Temporal Stabilization**: Adaptive `OneEuroFilter` smooths center coordinates, interocular span, temple distance, roll, pitch, yaw, and relative distance independently.
-- **Mode A (2D Perspective Canvas)**: Uses `Path2D` contours in canonical `1000×440` space with yaw-foreshortening (`cos(yaw)`), pitch shifting, contact shadow, bridge luminance sampling, isolated lens/frame alpha layers, and smooth opacity fade outside `maxSafeYawDeg` / `maxSafePitchDeg`.
-- **Mode B (3D Three.js WebGL)**: Extrudes separated 3D frames, lenses, bridges, and temple arms via `THREE.ExtrudeGeometry` with PBR `MeshPhysicalMaterial`, paired with a depth-writing (`colorWrite: false`) head occluder mesh behind the bridge.
-
----
-
-## Windows Setup & Startup Guide
+## Installation and Setup
 
 ### Prerequisites
-- **Python 3.10+** (verified with **Python 3.14.5** in `.venv`)
-- **Node.js 22+ & npm** (verified with **Node v24.16.0 / npm 11.13.0**)
-- Modern browser (Chrome, Edge, or Firefox) for MediaDevices webcam & WebGL
 
-### 1. Automated Setup (Recommended)
-Run from the project root in Windows PowerShell:
+- Windows 10 or Windows 11
+- Python 3.10+ compatible with project dependencies
+- Node.js 22 or newer, subject to frontend requirements
+- npm
+- Modern web browser
+- Webcam for live AR functionality
+- Internet connection for initial dependency installation
+
+### Step 1 — Open Project Directory
+
+```powershell
+cd "C:\Users\admin\Downloads\Workshop DIP"
+```
+
+### Step 2 — Automated Installation
 
 ```powershell
 .\scripts\setup.ps1
 ```
 
-This script:
-1. Verifies/creates `.venv` using `.venv\Scripts\python.exe` (avoiding the Windows Store `python.exe` alias).
-2. Upgrades `pip` and installs `backend\requirements.txt`.
-3. Installs Node packages inside `frontend\`.
-4. Runs `scripts\generate_assets.py`, `scripts\download_models.py` (downloads `face_landmarker.task` and copies MediaPipe WASM files to `frontend\public\wasm\`), and `scripts\validate_assets.py`.
+The setup script handles:
 
-### 2. Start the Application
-Launch both the FastAPI backend (`http://127.0.0.1:8000`) and the Vite frontend (`http://localhost:5173`):
+- Python virtual environment creation.
+- Backend dependency installation.
+- Frontend dependency installation.
+- Eyewear asset generation.
+- MediaPipe model downloading.
+- WASM runtime preparation.
+- Asset validation.
+
+### Step 3 — Start Application
 
 ```powershell
 .\scripts\start.ps1
 ```
 
-Then open **`http://localhost:5173`** in your browser.
+### Step 4 — Access Application
 
-### 3. Manual Startup (Separate Terminals)
+| Service | URL |
+|---|---|
+| Frontend Studio | http://localhost:5173 |
+| FastAPI Backend | http://127.0.0.1:8000 |
+| Swagger API Documentation | http://127.0.0.1:8000/docs |
+| Backend Health Check | http://127.0.0.1:8000/api/health |
+
+---
+
+## Manual Startup
+
+### Terminal 1 — Backend
+
 ```powershell
-# Terminal 1 — Optional FastAPI Backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
 
-# Terminal 2 — React + Vite Frontend
+### Terminal 2 — Frontend
+
+```powershell
 cd frontend
 npm run dev
 ```
 
+The backend is optional for the primary browser-based
+tracking and rendering pipeline.
+
 ---
 
-## FastAPI Backend API Reference
+## How to Use
+
+1. Launch the application.
+2. Open the frontend in a supported browser.
+3. Select Live AR Studio or Photo Try-On Studio.
+4. Allow webcam access or upload a portrait.
+5. Choose an eyewear design.
+6. Select 2D AR or 3D WebGL rendering.
+7. Customize frame material, color, and lens style.
+8. Adjust eyewear position and scale if necessary.
+9. Capture the processed image.
+10. Export the result or access the Capture Gallery.
+
+---
+
+## Backend API Reference
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Service health check (`status`, `version`) |
-| `GET` | `/api/v1/eyewear` | List catalog with optional `category`, `material`, `color`, `search` filters |
-| `GET` | `/api/v1/eyewear/{id}` | Retrieve single eyewear design by numeric ID (`01`–`20`) or slug |
-| `POST` | `/api/v1/image/process` | Multipart upload fallback processing (`file`, `eyewear_id`, `scale`, `lens_opacity`, `frame_color`, `lens_style`) |
-| `POST` | `/api/v1/recommendations` | Compute geometric fit score, top 4 matches, 4 alternatives & limitations from facial ratios |
-| `GET` | `/api/v1/system/info` | Non-sensitive Python, OpenCV, NumPy, MediaPipe availability & catalog count |
+| GET | `/api/health` | Backend health status |
+| GET | `/api/v1/eyewear` | Retrieve eyewear catalog |
+| GET | `/api/v1/eyewear/{id}` | Retrieve individual eyewear |
+| POST | `/api/v1/image/process` | Process uploaded image |
+| POST | `/api/v1/recommendations` | Generate fit recommendations |
+| GET | `/api/v1/system/info` | Retrieve system diagnostics |
 
-Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs` when the backend is running.
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
 
 ---
 
-## Testing & Automated Validation
+## Performance Monitoring
 
-Run the full automated suite (asset checks, Pytest, ESLint, Vitest, and production `tsc -b && vite build`):
+The Performance & Tracking Monitor provides measurements
+for the following parameters:
+
+| Metric | Description |
+|---|---|
+| Display FPS | Viewport refresh performance |
+| Tracking FPS | Facial landmark tracking frequency |
+| Inference Latency | Landmark model processing time |
+| Render Latency | AR rendering execution time |
+| Total Frame Time | Overall frame processing duration |
+| Camera Resolution | Active image acquisition resolution |
+| Head Pose | Pitch, yaw, and roll |
+| Landmark Stability | Tracking consistency |
+| Tracking State | Current lifecycle status |
+| Backend Health | API service availability |
+
+### Theoretical Frame-Time Targets
+
+| Frame Rate | Frame-Time Budget |
+| :---: | :---: |
+| 24 FPS | 41.67 ms |
+| 30 FPS | 33.33 ms |
+| 60 FPS | 16.67 ms |
+| 120 FPS | 8.33 ms |
+
+These values represent theoretical frame-time budgets,
+not measured application benchmark results.
+
+Actual performance depends on hardware, camera resolution,
+browser capabilities, lighting conditions, and rendering mode.
+
+---
+
+## Testing and Validation
+
+### Complete Validation
 
 ```powershell
 .\scripts\validate.ps1
 ```
 
-Include Playwright end-to-end UI & camera-denial tests:
+### End-to-End Validation
 
 ```powershell
 .\scripts\validate.ps1 -RunE2E
 ```
 
-### Individual Test Commands
+### Python Unit and API Tests
+
 ```powershell
-# Python unit & FastAPI integration tests
 .\.venv\Scripts\python.exe -m pytest -q test_sunglasses.py tests/test_engine.py backend/tests/test_api.py
+```
 
-# Asset manifest & file validation
+### Asset Validation
+
+```powershell
 .\.venv\Scripts\python.exe scripts\validate_assets.py
+```
 
-# Frontend linting, Vitest unit tests & production build
+### Frontend Validation
+
+```powershell
 cd frontend
 npm run lint
 npm run test
 npm run build
+```
+
+### Playwright Browser Setup
+
+```powershell
+npx playwright install chromium
 npm run test:e2e
 ```
 
----
-
-## Privacy, Security & Known Limitations
-
-### Privacy & Security
-- **Local-First Processing**: Live webcam frames and 478 facial landmarks remain inside browser memory by default; nothing is uploaded automatically.
-- **No Biometric Profiling**: No facial recognition, identity inference, gender/ethnicity attributes, or attractiveness scoring is implemented.
-- **Safe File Handling**: Backend uploads enforce strict Pillow image verification (`JPEG`/`PNG`/`WEBP`), 12 MB size limits, EXIF orientation normalization, and pixel-bound checks without leaving temp files on disk.
-- **Restricted CORS**: Defaults to localhost Vite origins (`OCTO_CORS_ORIGINS` in [`.env.example`](file:///c:/Users/admin/Downloads/Workshop%20DIP/.env.example)).
-
-### Known Limitations
-- **Original Vector/Procedural Assets**: All 20 eyewear items are original vector and procedural 3D extruded prototypes (`model3dPath: null`) rather than commercial studio `.glb` scans.
-- **Extreme Profile Angles**: Flat 2D rendering fades smoothly past `maxSafeYawDeg`/`maxSafePitchDeg` (`~36°–42°`) instead of producing distorted projections.
-- **3D Face Occluder**: Mode B uses a positioned ellipsoid occluder mesh behind the bridge rather than a full 468-vertex dynamic skin mesh.
-- **Visual Lens Effects**: Mirrored and polarized presets simulate visual surface sheen only and do not provide physical optical polarization.
+Refer to the validation report for recorded test results.
 
 ---
 
-## Running the Preserved V2.0 Legacy Baseline
+## Privacy and Security
 
-The original V2.0 Streamlit + OpenCV Haar Cascade application remains preserved under [legacy/v2/](file:///c:/Users/admin/Downloads/Workshop%20DIP/legacy/v2/README.md):
+OCTO VISION follows a local-first processing architecture
+to minimize unnecessary transmission of facial data.
+
+- Webcam frames are processed locally by default.
+- Facial landmarks are not automatically uploaded.
+- Camera access requires browser permission.
+- Captured images are stored locally using IndexedDB.
+- User preferences are stored using LocalStorage.
+- Backend uploads enforce file type and size validation.
+- Backend CORS defaults are restricted to local origins.
+- Users can delete locally stored gallery data.
+- No facial identity recognition or sensitive demographic
+  classification is implemented.
+
+---
+
+## Known Limitations
+
+- Tracking performance depends on lighting and camera quality.
+- Extreme head orientations may reduce alignment accuracy.
+- Eyewear assets use original vector and procedural geometry
+  rather than calibrated commercial 3D models.
+- The 3D occlusion system uses an ellipsoid approximation.
+- Mirrored and polarized lens effects are visual simulations.
+- Facial geometry-based recommendations are approximate.
+- The application does not certify physical eyewear fit,
+  prescription compatibility, or optical protection.
+
+---
+
+## Legacy V2.0 Application
+
+The original Streamlit and OpenCV application is preserved
+inside the `legacy/v2/` directory.
+
+### Streamlit Mode
 
 ```powershell
-# Legacy Streamlit AR Studio
 .\.venv\Scripts\python.exe -m streamlit run legacy\v2\app.py
+```
 
-# Legacy CLI Photo Mode
+### Image Processing Mode
+
+```powershell
 .\.venv\Scripts\python.exe main.py --image images\photo.jpg --style Aviator --output output.png
+```
 
-# Legacy Desktop OpenCV Webcam Mode
+### Webcam Mode
+
+```powershell
 .\.venv\Scripts\python.exe main.py --webcam --style Classic
 ```
 
 ---
 
-## Troubleshooting (Windows)
+## Troubleshooting
 
-- **`Program 'python.exe' failed to run: The file cannot be accessed by the system`**
-  Always invoke Python via `.\.venv\Scripts\python.exe` (or `.\scripts\setup.ps1` / `.\scripts\start.ps1`), or disable the Windows Store `python.exe` / `python3.exe` stubs under **Settings → Apps → Advanced app settings → App execution aliases**.
-- **`[WinError 5] Access is denied: '...\cv2\cv2.pyd'`**
-  Stop any running Streamlit or Python processes holding `cv2.pyd` open before installing optional [backend/requirements-mediapipe.txt](file:///c:/Users/admin/Downloads/Workshop%20DIP/backend/requirements-mediapipe.txt). Core `backend/requirements.txt` does not overwrite `cv2.pyd`.
-- **Camera permission denied or black video**
-  Ensure no other application (Zoom, Teams, Streamlit V2) is locking the webcam, allow camera access in browser site permissions, and verify `http://localhost:5173` (secure origin) is used.
-- **Playwright browsers missing**
-  Before first E2E run, install Playwright Chromium inside `frontend\`:
-  ```powershell
-  cd frontend
-  npx playwright install chromium
-  ```
+| Issue | Suggested Solution |
+|---|---|
+| Python executable unavailable | Use the virtual environment Python executable |
+| Pip execution error | Use `python.exe -m pip` through the virtual environment |
+| Webcam access denied | Enable browser camera permissions |
+| Black camera preview | Close other applications using the camera |
+| OpenCV access denied | Stop existing Python and Streamlit processes |
+| Missing MediaPipe assets | Run the setup or model download script |
+| Frontend dependencies missing | Run `npm install` inside frontend |
+| Playwright browser missing | Run `npx playwright install chromium` |
 
 ---
 
-## Documentation Index
+## Future Roadmap
 
-- [Current Project Audit](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/CURRENT_PROJECT_AUDIT.md)
-- [V3.0 Implementation Plan](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/V3_IMPLEMENTATION_PLAN.md)
-- [Technical Architecture](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/TECHNICAL_ARCHITECTURE.md)
-- [Asset Licenses & Provenance](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/ASSET_LICENSES.md)
-- [User Guide](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/USER_GUIDE.md)
-- [Validation Report](file:///c:/Users/admin/Downloads/Workshop%20DIP/docs/VALIDATION_REPORT.md)
+The following features are proposed for future development.
+
+- [ ] Photorealistic GLB and glTF eyewear models.
+- [ ] Dynamic facial mesh-based occlusion.
+- [ ] Advanced physically based lighting.
+- [ ] Mobile device performance optimization.
+- [ ] Adaptive rendering quality.
+- [ ] Improved facial alignment evaluation.
+- [ ] Cross-browser performance benchmarking.
+- [ ] Enhanced three-dimensional eyewear fitting.
+- [ ] Expanded eyewear and material catalog.
+
+---
+
+## Real-World Applications
+
+| Industry | Application |
+|---|---|
+| E-Commerce | Virtual eyewear product previews |
+| Retail | Interactive digital fitting studios |
+| Fashion | Personalized eyewear visualization |
+| Computer Vision | Facial tracking and geometry research |
+| Augmented Reality | Real-time digital object integration |
+| Education | Digital Image Processing demonstrations |
+| Human-Computer Interaction | Camera-based interactive interfaces |
+
+---
+
+## Documentation
+
+- [Current Project Audit](docs/CURRENT_PROJECT_AUDIT.md)
+- [V3.0 Implementation Plan](docs/V3_IMPLEMENTATION_PLAN.md)
+- [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
+- [Asset Licenses](docs/ASSET_LICENSES.md)
+- [User Guide](docs/USER_GUIDE.md)
+- [Validation Report](docs/VALIDATION_REPORT.md)
+
+---
+
+## Academic Significance
+
+OCTO VISION V3.0 demonstrates the practical integration of
+Digital Image Processing, Artificial Intelligence, Computer Vision,
+facial geometry, and Augmented Reality.
+
+The project illustrates how theoretical image processing
+techniques can be transformed into a real-time interactive
+application through modern frontend technologies, pretrained
+vision models, computational geometry, and rendering engines.
+
+---
+
+## Developer
+
+**JEYAARIKARAN P**
+
+Artificial Intelligence and Machine Learning
+
+Saveetha Engineering College
+
+**Project Domain:** Digital Image Processing, Computer Vision,
+Artificial Intelligence and Augmented Reality.
+
+---
+
+## Acknowledgements
+
+- Google MediaPipe
+- OpenCV
+- Three.js
+- React
+- FastAPI
+- Python Open-Source Community
+- Saveetha Engineering College
+
+---
+
+## Asset Licensing
+
+Refer to [Asset Licenses and Provenance](docs/ASSET_LICENSES.md)
+for information regarding third-party models and artwork.
+
+Review the repository licensing terms before redistributing
+the application or its assets.
+
+---
+
+<div align="center">
+
+## OCTO VISION V3.0
+
+### Where Computer Vision Meets Augmented Reality
+
+**Intelligent Tracking • Precision Rendering • Personalized Eyewear**
+
+If you find this project useful, consider giving the repository a star.
+
+</div>

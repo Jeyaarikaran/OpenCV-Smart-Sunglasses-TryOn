@@ -1,8 +1,5 @@
 # OCTO VISION V3.0 — Intelligent AR Eyewear Studio
 
-**Find Your Perfect Perspective**
-
-*Upgraded from **Sturdy Octo Disco** (V1/V2 Digital Image Processing Workshop) into a privacy-first, browser-powered Augmented Reality eyewear try-on platform.*
 
 ---
 
